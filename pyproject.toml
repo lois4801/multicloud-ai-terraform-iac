@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multicloud-ai-terraform-iac"
+version = "0.1.0"
+description = "Multi-cloud Infrastructure-as-Code (IaC) reference implementation: Terraform modules for AWS ECS Fargate, Azure UAE North Container Apps, and GCP Cloud Run, plus a Python policy and Financial Operations (FinOps) validator."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Jay Lois", email = "lois4801@gmail.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+multicloud-iac = "multicloud_iac.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
