@@ -2,7 +2,7 @@ from pathlib import Path
 import shutil
 
 
-from multicloud_iac.hcl_parser import find_tf_files, parse_file
+from multicloud_iac.cli import inventory
 from multicloud_iac.policy import check_module_policies, evaluate_policies, scan_hardcoded_secrets
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,13 +13,6 @@ def copy_repo(tmp_path: Path) -> Path:
     shutil.copytree(ROOT / "modules", dest / "modules")
     shutil.copytree(ROOT / "environments", dest / "environments")
     return dest
-
-
-def inventory(root):
-    files = find_tf_files(root)
-    resources = sum(b.kind == "resource" for f in files for b in parse_file(f))
-    modules = sum(b.kind == "module" for f in files for b in parse_file(f))
-    return {"terraform_files": len(files), "resources": resources, "module_calls": modules}
 
 
 def test_inventory_counts_module_calls():
